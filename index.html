@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7eee5">
+<meta name="description" content="AI 친구들과 자료를 모으고 확인하는 따뜻한 자료방">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AI 자료방</title>
+<style>
+:root{
+ --ink:#554d50;--rose:#d99eaa;--mint:#a8c8b8;--lav:#c3b7d8;
+ --cream:#fbf6ee;--paper:#fffdf9;--line:#eee4dc;--muted:#92858a;
+ --green:#6e9b83;--orange:#c58d68;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--ink);
+ background:
+  radial-gradient(ellipse at 8% 10%,rgba(230,190,198,.22),transparent 30%),
+  radial-gradient(ellipse at 92% 26%,rgba(181,207,191,.22),transparent 29%),
+  radial-gradient(ellipse at 75% 90%,rgba(201,190,222,.18),transparent 32%),
+  var(--cream);
+ font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
+}
+header{
+ color:#66575b;padding:22px 18px 20px;
+ border-radius:0 0 28px 28px;
+ background:
+  radial-gradient(circle at 88% 16%,rgba(255,255,255,.78) 0 5px,transparent 6px),
+  radial-gradient(circle at 93% 32%,rgba(255,255,255,.55) 0 3px,transparent 4px),
+  linear-gradient(135deg,#f5e3e3 0%,#f8eee2 52%,#e5eee6 100%);
+ border-bottom:1px solid rgba(255,255,255,.8);
+ box-shadow:0 5px 20px rgba(128,103,105,.07);
+}
+.top{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.01em}
+.top .sp{flex:1}
+h1{font-size:23px;margin:22px 0 5px;color:#5d5054}
+header p{margin:0;color:#8d7d80;font-size:13px}
+..hero-illustration{height:178px;margin:15px -4px 2px;border-radius:20px;background:url("hero-illustration.jpg") center 42%/cover no-repeat;border:1px solid rgba(255,255,255,.85);box-shadow:0 5px 16px rgba(128,103,105,.08)}
+stats{display:flex;gap:10px;margin-top:14px}
+.stat{background:rgba(255,253,249,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:13px;flex:1;box-shadow:0 3px 10px rgba(130,105,105,.04)}
+.stat b{display:block;font-size:24px;color:#8f6974}
+.stat small{color:#92858a}
+main{padding:17px 15px 90px;max-width:760px;margin:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.section{font-weight:750;font-size:16px;margin:4px 0 12px;color:#66575b}
+.card{background:rgba(255,253,249,.94);border:1px solid #f0e6df;border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 5px 18px rgba(132,106,105,.055)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:13px;padding:11px 14px;background:#c78f9b;color:white;font-weight:650;font-size:13px;cursor:pointer;box-shadow:0 2px 5px rgba(150,105,116,.10)}
+button.secondary{background:#e7eee8;color:#627b6d}
+button.ghost{background:#fffdf9;border:1px solid #eadbd7;color:#806b70}
+input,textarea,select{font:inherit;border:1px solid #e9ddd8;border-radius:12px;padding:11px;width:100%;background:#fffefa;color:var(--ink)}
+label{font-size:12px;color:var(--muted);display:block;margin:9px 0 5px}
+.uploadbox{border:1.5px dashed #d9b8bd;background:linear-gradient(135deg,#fff8f6,#f4f8f3);text-align:center;padding:20px;border-radius:17px}
+.file{display:flex;gap:11px;align-items:center}
+.fileicon{width:44px;height:44px;border-radius:15px;background:#f4e8e9;color:#a87883;display:grid;place-items:center;font-size:22px}
+.filemeta{flex:1;min-width:0}
+.filemeta b{display:block;overflow-wrap:anywhere;font-size:14px}
+.muted{color:var(--muted);font-size:12px}
+.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;background:#f0eaf2;color:#82748d}
+.pill.ok{background:#e8f1e9;color:#62866e}
+.pill.wait{background:#fbf0e7;color:#a7774e}
+.airow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
+.airow:last-child{border:0}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.check input{width:auto;accent-color:#9bb8a5}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,249,.92);border-top:1px solid #eee4dc;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+nav button{background:transparent;color:#95858a;padding:5px;font-size:11px;box-shadow:none}
+nav button strong{display:block;font-size:19px;color:#b47f8b}
+.notice{font-size:12px;color:#8b7e82;line-height:1.55}
+.hidden{display:none}
+.progress{height:7px;border-radius:9px;background:#f1eae6;overflow:hidden;margin-top:9px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#d8a4ad,#a8c8b8)}
+.smallbtn{padding:7px 9px;font-size:11px}
+.danger{color:#b36f69;background:#faeeeb}
+footer{font-size:11px;color:#a19598;text-align:center;margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span style="font-size:23px">✿</span> AI 자료방 <span class="sp"></span><span style="font-size:12px">MATERIAL HUB</span></div>
+ <h1>함께 확인하고, 함께 공유해요.</h1>
+ <p>AI 친구들과 함께하는 포근한 자료 공유 공간</p>
+ <div class="hero-illustration" role="img" aria-label="소녀와 고양이, AI 친구들이 함께 있는 파스텔 그림"></div>
+ <div class="stats">
+  <div class="stat"><b id="total">0</b><small>등록 자료</small></div>
+  <div class="stat"><b id="done">0/5</b><small>확인 완료</small></div>
+ </div>
+</header>
+<main>
+<section id="home">
+ <div class="row"><div class="section">자료 올리기</div><span class="pill">사진 · 영상 · 문서</span></div>
+ <div class="card">
+  <div class="uploadbox">
+   <div style="font-size:27px">⬆</div><b>파일을 선택해 자료방에 추가</b>
+   <p class="muted">여러 파일 선택 가능 · 현재는 이 기기에만 저장되는 데모</p>
+   <input id="files" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.txt" style="margin-top:10px">
+  </div>
+  <label>자료 설명 (선택)</label><input id="description" placeholder="예: 겨울 활동 사진과 영상">
+  <div class="actions" style="margin-top:12px"><button id="add">자료 등록</button><button class="secondary" id="clear">선택 취소</button></div>
+ </div>
+ <div class="row"><div class="section">최근 공유 자료</div><span class="muted" id="countLabel">0개</span></div>
+ <div id="materials"><div class="card muted">아직 등록된 자료가 없어요.</div></div>
+</section>
+<section id="room" class="hidden">
+ <div class="section">자료방</div><div id="allMaterials"></div>
+</section>
+<section id="status" class="hidden">
+ <div class="section">AI 확인 현황</div>
+ <div class="card">
+  <b>참여 AI</b><p class="notice">아래 체크는 테스트용 수동 상태 관리입니다. 실제 AI가 자료를 읽거나 응답한 기록은 아닙니다.</p>
+  <div id="aiStatus"></div>
+ </div>
+</section>
+<section id="team" class="hidden">
+ <div class="section">AI 참여자</div><div class="card" id="teamList"></div>
+ <div class="card"><b>연동 상태</b><p class="notice">ChatGPT, Gemini, Claude, Muse 및 기타 AI의 실제 자동 참여는 아직 연결되지 않았습니다. 각 서비스의 API·권한·서버 연동이 필요합니다.</p></div>
+</section>
+<footer>AI 자료방 데모 · 서버 업로드/공유 링크 기능은 아직 연결되지 않았습니다.</footer>
+</main>
+<nav>
+ <button data-tab="home"><strong>⌂</strong>홈</button>
+ <button data-tab="room"><strong>▤</strong>자료방</button>
+ <button data-tab="status"><strong>✓</strong>확인 현황</button>
+ <button data-tab="team"><strong>♙</strong>참여 AI</button>
+</nav>
+<script>
+const AIs=["ChatGPT","Gemini","Claude","기타 AI","Muse"];
+let items=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>n<1024*1024?(n/1024).toFixed(1)+" KB":(n/1024/1024).toFixed(1)+" MB";
+function render(){
+ $("total").textContent=items.length;
+ const completed=items.reduce((n,x)=>n+AIs.filter(a=>x.checked[a]).length,0);
+ $("done").textContent=items.length?`${completed}/${items.length*AIs.length}`:"0/5";
+ $("countLabel").textContent=items.length+"개";
+ const cards=items.map(x=>{
+  const n=AIs.filter(a=>x.checked[a]).length, pct=n/AIs.length*100;
+  return `<div class="card"><div class="file"><div class="fileicon">${x.type.startsWith("image")?"▧":x.type.startsWith("video")?"▶":"▤"}</div><div class="filemeta"><b>${esc(x.name)}</b><div class="muted">${fmt(x.size)} · ${esc(x.desc||"설명 없음")}</div></div><span class="pill ${n===5?"ok":"wait"}">${n}/5 확인</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="actions" style="margin-top:12px"><button class="secondary smallbtn" onclick="preview('${x.id}')">미리보기</button><button class="secondary smallbtn" onclick="downloadFile('${x.id}')">이 기기에 다운로드</button><button class="ghost smallbtn" onclick="manage('${x.id}')">확인 관리</button><button class="danger smallbtn" onclick="removeItem('${x.id}')">삭제</button></div></div>`;
+ }).join("")||'<div class="card muted">아직 등록된 자료가 없어요.</div>';
+ $("materials").innerHTML=cards;
+ $("allMaterials").innerHTML=cards;
+ $("aiStatus").innerHTML=items.length?items.map(x=>`<div style="padding:12px 0;border-bottom:1px solid #e6eaf0"><b>${esc(x.name)}</b><div class="muted">${AIs.filter(a=>x.checked[a]).length}/${AIs.length} 확인</div>${AIs.map(a=>`<label class="check"><input type="checkbox" ${x.checked[a]?"checked":""} onchange="toggle('${x.id}','${a}',this.checked)"> ${a} <span class="muted">${x.checked[a]?"자료 확인(수동 표시)":"미확인"}</span></label>`).join("")}</div>`).join(""):'<p class="muted">자료를 등록하면 AI별 확인 관리가 표시됩니다.</p>';
+ $("teamList").innerHTML=AIs.map(a=>`<div class="airow"><b>${a}</b><span class="pill wait">연동 대기</span></div>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("add").onclick=()=>{
+ const fs=[...$("files").files]; if(!fs.length){alert("먼저 파일을 선택해 주세요.");return;}
+ fs.forEach(f=>items.unshift({id:crypto.randomUUID(),name:f.name,size:f.size,type:f.type||"",desc:$("description").value,file:f,checked:{}}));
+ $("files").value="";$("description").value="";render();
+};
+$("clear").onclick=()=>{$("files").value="";$("description").value="";};
+window.toggle=(id,a,v)=>{const x=items.find(z=>z.id===id);if(x)x.checked[a]=v;render();};
+window.manage=id=>{document.querySelector('[data-tab="status"]').click();};
+window.removeItem=id=>{if(confirm("이 자료를 목록에서 삭제할까요?")){items=items.filter(x=>x.id!==id);render();}};
+window.downloadFile=id=>{const x=items.find(z=>z.id===id);if(!x)return;const u=URL.createObjectURL(x.file);const a=document.createElement("a");a.href=u;a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);};
+window.preview=id=>{const x=items.find(z=>z.id===id);if(!x)return;const u=URL.createObjectURL(x.file);window.open(u,"_blank");setTimeout(()=>URL.revokeObjectURL(u),60000);};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");});
+render();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+</script>
+</body></html>
